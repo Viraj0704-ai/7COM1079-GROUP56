@@ -46,4 +46,17 @@ p2 <- ggplot(d, aes(x = total_points, fill = venue)) +
 print(p2)
 ggsave("plot_histogram.png", p2, width = 6, height = 4, dpi = 300)
 
+# 6. Hypothesis test: Welch two-sample t-test (H0: mu_home = mu_away)
+home <- d %>% filter(venue == "Home") %>% pull(total_points)
+away <- d %>% filter(venue == "Away") %>% pull(total_points)
+result <- t.test(home, away, alternative = "two.sided", var.equal = FALSE)
+print(result)
+
+# 7. Decision at 5% significance level
+if (result$p.value < 0.05) {
+  cat("p < 0.05: reject H0\n")
+} else {
+  cat("p >= 0.05: fail to reject H0\n")
+}
+
 sink()  # stop writing to Rscript.log
