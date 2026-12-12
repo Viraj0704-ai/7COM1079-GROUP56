@@ -27,4 +27,23 @@ d %>%
             median = median(total_points)) %>%
   print()
 
+# 4. Visualisation 1 (main plot): boxplot of points by venue
+p1 <- ggplot(d, aes(x = venue, y = total_points, fill = venue)) +
+  geom_boxplot() +
+  labs(title = "FPL points per appearance: home vs away",
+       x = "Match venue", y = "Total points per appearance",
+       fill = "Venue")
+print(p1)
+ggsave("plot_boxplot.png", p1, width = 6, height = 4, dpi = 300)
+
+# 5. Visualisation 2 (supplementary): histogram of points, faceted by venue
+p2 <- ggplot(d, aes(x = total_points, fill = venue)) +
+  geom_histogram(binwidth = 1, colour = "white") +
+  facet_wrap(~venue) +
+  labs(title = "Distribution of points per appearance",
+       x = "Total points per appearance", y = "Number of appearances",
+       fill = "Venue")
+print(p2)
+ggsave("plot_histogram.png", p2, width = 6, height = 4, dpi = 300)
+
 sink()  # stop writing to Rscript.log
